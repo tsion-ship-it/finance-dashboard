@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  direction: rtl;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom scrollbar for dark mode */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* RTL support for Recharts - only apply to Y-axis labels (Hebrew merchant names) */
+.recharts-yAxis .recharts-cartesian-axis-tick-value {
+  direction: rtl;
+  unicode-bidi: bidi-override;
+}
+
+/* Keep numbers LTR in charts */
+.recharts-xAxis .recharts-cartesian-axis-tick-value,
+.recharts-tooltip-wrapper {
+  direction: ltr;
+}
+
+/* Ensure RTL layout for tables */
+table {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Drop zone styling */
+.drop-zone {
+  @apply border-2 border-dashed border-slate-600 rounded-xl p-8 text-center cursor-pointer transition-all duration-200;
+}
+.drop-zone:hover,
+.drop-zone.dragover {
+  @apply border-blue-500 bg-blue-500/10;
+}
+.drop-zone.has-file {
+  @apply border-green-500 bg-green-500/10;
+}
